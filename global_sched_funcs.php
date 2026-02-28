@@ -152,7 +152,7 @@ function MaxCreditsPOW($one,$two)
 	}
 }
 
-function phpMaxCreditsDelta($desiredvalue,$currentvalue)
+function phpMaxCreditsDelta($desiredvalue)
 {
 	global $upgrade_cost, $planet_upgrade_factor;
 

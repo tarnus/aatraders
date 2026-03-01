@@ -3,3 +3,7 @@ config/config_master.php
 config/config_local*.php
 replace.sh
 templates_c/*.php
+templates_c/*.tmp
+templates_c/*.txt
+composer.phar
+vendor/

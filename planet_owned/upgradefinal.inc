@@ -241,66 +241,66 @@ function phpTrueDelta($futurevalue,$planetvalue)
 			{
 				$query = $query . ", fighter=$fighter_upgrade, fighter_normal=$fighter_upgrade";
 				$upgradefighter = 1;
-				$max_credits += phpMaxCreditsDelta($fighter_upgrade, 0);
+				$max_credits += phpMaxCreditsDelta($fighter_upgrade);
    			}
 			else
 			{
-				$max_credits += phpMaxCreditsDelta($planetinfo['fighter_normal'], 0);
+				$max_credits += phpMaxCreditsDelta($planetinfo['fighter_normal']);
 			}
 // Sensors
 			if ($sensors_upgrade > $planetinfo['sensors_normal'])
 			{
 				$query = $query . ", sensors=$sensors_upgrade, sensors_normal=$sensors_upgrade";
 				$upgradesensors = 1;
-				$max_credits += phpMaxCreditsDelta($sensors_upgrade, 0);
+				$max_credits += phpMaxCreditsDelta($sensors_upgrade);
    			}
 			else
 			{
-				$max_credits += phpMaxCreditsDelta($planetinfo['sensors_normal'], 0);
+				$max_credits += phpMaxCreditsDelta($planetinfo['sensors_normal']);
 			}
 // Beam Weapons
 			if ($beams_upgrade > $planetinfo['beams_normal'])
 			{
 				$query = $query . ", beams=$beams_upgrade, beams_normal=$beams_upgrade";
 				$upgradebeams = 1;
-				$max_credits += phpMaxCreditsDelta($beams_upgrade, 0);
+				$max_credits += phpMaxCreditsDelta($beams_upgrade);
    			}
 			else
 			{
-				$max_credits += phpMaxCreditsDelta($planetinfo['beams_normal'], 0);
+				$max_credits += phpMaxCreditsDelta($planetinfo['beams_normal']);
 			}
 // Torpedo Launchers
 			if ($torp_launchers_upgrade > $planetinfo['torp_launchers_normal'])
 			{
 				$query = $query . ", torp_launchers=$torp_launchers_upgrade, torp_launchers_normal=$torp_launchers_upgrade";
 				$upgradetorps = 1;
-				$max_credits += phpMaxCreditsDelta($torp_launchers_upgrade, 0);
+				$max_credits += phpMaxCreditsDelta($torp_launchers_upgrade);
    			}
 			else
 			{
-				$max_credits += phpMaxCreditsDelta($planetinfo['torp_launchers_normal'], 0);
+				$max_credits += phpMaxCreditsDelta($planetinfo['torp_launchers_normal']);
 			}
 // Shields
 			if ($shields_upgrade > $planetinfo['shields_normal'])
 			{
 				$query = $query . ", shields=$shields_upgrade, shields_normal=$shields_upgrade";
 				$upgradeshields = 1;
-				$max_credits += phpMaxCreditsDelta($shields_upgrade, 0);
+				$max_credits += phpMaxCreditsDelta($shields_upgrade);
    			}
 			else
 			{
-				$max_credits += phpMaxCreditsDelta($planetinfo['shields_normal'], 0);
+				$max_credits += phpMaxCreditsDelta($planetinfo['shields_normal']);
 			}
 // Jammer
 			if ($jammer_upgrade > $planetinfo['jammer_normal'])
 			{
 				$query = $query . ", jammer=$jammer_upgrade, jammer_normal=$jammer_upgrade";
 				$upgradejammer = 1;
-				$max_credits += phpMaxCreditsDelta($jammer_upgrade, 0);
+				$max_credits += phpMaxCreditsDelta($jammer_upgrade);
    			}
 			else
 			{
-				$max_credits += phpMaxCreditsDelta($planetinfo['jammer_normal'], 0);
+				$max_credits += phpMaxCreditsDelta($planetinfo['jammer_normal']);
 			}
 // SD Weapons
 			if ($sector_defense_weapons_upgrade > $planetinfo['sector_defense_weapons_normal'])
@@ -331,11 +331,11 @@ function phpTrueDelta($futurevalue,$planetvalue)
 				$upgradecloak = 1;
 				$debug_query = $db->Execute("UPDATE {$db_prefix}spies SET spy_cloak=$cloak_upgrade WHERE planet_id = '$planetinfo[planet_id]' and ship_id = '0' and active = 'N'");
 				db_op_result($debug_query,__LINE__,__FILE__);
-				$max_credits += phpMaxCreditsDelta($cloak_upgrade, 0);
+				$max_credits += phpMaxCreditsDelta($cloak_upgrade);
    			}
 			else
 			{
-				$max_credits += phpMaxCreditsDelta($planetinfo['cloak_normal'], 0);
+				$max_credits += phpMaxCreditsDelta($planetinfo['cloak_normal']);
 			}
 
 			$max_credits = ($max_credits * $planet_credit_multi) + $base_credits;

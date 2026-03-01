@@ -6,7 +6,7 @@ include ("globals/myrand.inc");
 include ("globals/newplayer.inc");
 include ("globals/ord_crypt_encode.inc");
 
-$max_credits = ((phpMaxCreditsDelta((90 * ($max_tech_level / 54)), 0) * 7) * $planet_credit_multi) + $base_credits;
+$max_credits = ((phpMaxCreditsDelta((90 * ($max_tech_level / 54))) * 7) * $planet_credit_multi) + $base_credits;
 $max_levels = round(90 * ($max_tech_level / 54));
 TextFlush("Inserting Federation homeworld: Earth "); //Fed homeworld - Earth
 $debug_query = $db->Execute("INSERT INTO {$db_prefix}planets 
@@ -442,7 +442,7 @@ while ($_POST['numbp'] >0)
 				$armor_pts = NUM_armor(floor(($fighter + $sensors + $beams + $torp_launchers + $shields + $jammer + $cloak) / 7));
 				$armor = floor(($fighter + $sensors + $beams + $torp_launchers + $shields + $jammer + $cloak) / 7);
 
-				$max_credits = phpMaxCreditsDelta($fighter, 0) + phpMaxCreditsDelta($sensors, 0) + phpMaxCreditsDelta($beams, 0) + phpMaxCreditsDelta($torp_launchers, 0) + phpMaxCreditsDelta($shields, 0) + phpMaxCreditsDelta($jammer, 0) + phpMaxCreditsDelta($cloak, 0);
+				$max_credits = phpMaxCreditsDelta($fighter) + phpMaxCreditsDelta($sensors) + phpMaxCreditsDelta($beams) + phpMaxCreditsDelta($torp_launchers) + phpMaxCreditsDelta($shields) + phpMaxCreditsDelta($jammer) + phpMaxCreditsDelta($cloak);
 				$base_credits = ($max_credits * $planet_credit_multi) + $base_credits;
 
 				$amount = floor((($basedcolonists/100) * $colonist_limit) * 0.75);

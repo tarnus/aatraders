@@ -279,7 +279,7 @@ function phpChangePlanetSDDelta($desiredvalue,$currentvalue)
 	return (mypw($planet_SD_upgrade_factor, $desiredvalue) - mypw($planet_SD_upgrade_factor, $currentvalue)) * $upgrade_cost;
 }
 
-function phpMaxCreditsDelta($desiredvalue,$currentvalue)
+function phpMaxCreditsDelta($desiredvalue)
 {
 	global $upgrade_cost, $planet_upgrade_factor;
 

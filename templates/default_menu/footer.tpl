@@ -78,30 +78,75 @@
 <br>
 </td></tr></table>
 {if $index_page != 1}
+<table width="100%" border=0 cellspacing=0 cellpadding=0>
+	<tr>
+	  <td align=center class="footer"><b><span id=myx class="footer"></span></b> {$footer_until_update} <br>
+{$footer_players_online} - {$footer_players_open}<br>
+<a href="news.php" class="footer">{$l_footer_news}</a></td>
+	</tr>
+  </table>
 {literal}
 <script language="javascript" type="text/javascript">
+ // The server calculates the exact remaining seconds from scheduler.last_run
+ // on every page load, so this value is always authoritative. No client-side
+ // storage is needed — trusting it directly eliminates timer desync on reload.
  var myi = {/literal}{$seconds_until_update}{literal};
+ document.getElementById("myx").innerHTML = myi;
  setTimeout("rmyx();",1000);
 
-  function rmyx()
+ // Heartbeat: keeps last_login fresh so the scheduler's idle-logout query
+ // doesn't catch active players.  Deduplicated so rapid triggers send only once.
+ var _hbPending = false;
+ function _sendHeartbeat() {
+  if (_hbPending) return;
+  _hbPending = true;
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'ajax_processor.php?command=heartbeat', true);
+  xhr.onloadend = function() { _hbPending = false; };
+  xhr.send();
+ }
+
+ // Track real user interactions so idle browsers don't keep last_login alive.
+ // The threshold matches $idle_max (minutes) from the server.
+ var _idleMaxMs = {/literal}{$idle_max}{literal} * 60 * 1000;
+ var _lastActivity = Date.now();
+ ['mousemove','mousedown','keydown','touchstart','scroll'].forEach(function(e) {
+  document.addEventListener(e, function() { _lastActivity = Date.now(); }, {passive: true});
+ });
+
+ function rmyx()
    {
 	myi = myi - 1;
 	if (myi <= 0)
 	 {
+		 // Timer expired = scheduler is running now. Fire heartbeat immediately
+		 // so last_login is fresh when sched_turns.inc checks idle time.
 		 myi = {/literal}{$scheduler_ticks}{literal} * 60;
+		 _sendHeartbeat();
+	 }
+	else
+	 {
+		 // Early heartbeat 10 s before the scheduler fires so the DB update
+		 // lands before the idle-logout query runs.
+		 if (myi == 10) { _sendHeartbeat(); }
 	 }
 	document.getElementById("myx").innerHTML = myi;
 	setTimeout("rmyx();",1000);
    }
+ // Steady-state keepalive every 2 min — but ONLY if the user has interacted
+ // within the idle window. This lets genuinely idle browsers let their session
+ // expire naturally while still protecting active users from the scheduler race.
+ // The scheduler-sync pings (myi==10 and myi<=0 above) are unconditional and
+ // remain the primary guard against the race condition.
+ setInterval(function() {
+  if (Date.now() - _lastActivity < _idleMaxMs) { _sendHeartbeat(); }
+ }, 120000);
+ // Handles mobile / OS background-tab suspension: fire immediately on tab focus.
+ document.addEventListener('visibilitychange', function() {
+  if (!document.hidden) { _sendHeartbeat(); }
+ });
 </script>
 {/literal}
-<table width="100%" border=0 cellspacing=0 cellpadding=0>
-	<tr>		  
-	  <td align=center class="footer"><b><span id=myx class="footer">{$seconds_until_update}</span></b> {$footer_until_update} <br> 
-{$footer_players_online} - {$footer_players_open}<br>
-<a href="news.php" class="footer">{$l_footer_news}</a></td>
-	</tr>			   
-  </table>
 {/if}
 		{if $player_online_timelimit != 0}
 {literal}
